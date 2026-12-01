@@ -7,6 +7,8 @@ A single HTML file that reads semiconductor **test summary CSV** files and autom
 - **Yield / bin trends by Product or Test Center** (one line per product or test center)
 - **Tester / Loadboard / Test Center performance**, and a Tester × Loadboard matrix
 - **SBL (Statistical Bin Limit) check**: which lots are on **HOLD** and which bin broke the limit
+- **Wafer-test (WT / CP) data**: per-wafer yields and re-probes, a per-wafer trend, a by-wafer-number chart, Prober / Probe card naming
+- **Trend alerts (moving limit)** that you define yourself: yield or bin points outside mean ± k·σ of the previous N points are marked on the charts and listed
 
 It runs fully offline in the browser (no install, no server, no internet).
 
@@ -51,6 +53,8 @@ It runs fully offline in the browser (no install, no server, no internet).
 | `sample_test_summary.csv` | Sample test summary: 162 lots at 3 test centers, P + O, multiple retests |
 | `sample_bin_config.csv` | Sample bin config: HB1 = pass; HB8 / HB9 / HB11 not retestable |
 | `sample_sbl_limit.csv` | Sample SBL limits |
+| `sample_wt_summary.csv`, `sample_wt_bin_config.csv` | Wafer-test sample: 30 lots × 25 wafers, RP1 / RP2 re-probes, Prober / ProbeCard (or click **WT 範例 / WT sample**) |
+| `sample_trend_alerts.csv` | Sample trend alert rules (moving limit) |
 | `flowchart.html` | Optional: the Mermaid version of the flowcharts (needs internet). The same diagrams are built into the tool |
 | `docs/images/` | Screenshots used in this README |
 
@@ -72,12 +76,13 @@ Date,Lot,Product,Stage,TestCenter,TestMode,Tester,Loadboard,Input,HB1,HB2,HB3,..
 |---|---|---|
 | Date | Test date (time optional) | `Date`, `Test Date`, `Start Time`, `日期` … |
 | Lot | Lot ID | `Lot`, `Lot ID`, `LotNo` … |
+| Wafer | For WT (optional): wafer ID, one row per wafer; see [Wafer-test data](#wafer-test-wt--cp-data) | `Wafer`, `Wafer ID`, `WaferNo`, `WF`, `Slot` … |
 | Product | Product / device | `Product`, `Device`, `Part` … |
 | Stage | Test stage | `Stage`, `Step` … |
 | Test Center | Test site / test house (optional). Used by the filter, **Compare by** and Test Center performance | `Test Center`, `TestCenter`, `Test Site`, `Site`, `Location`, `Subcon`, `OSAT` … |
 | TestMode | `P` = first test, `O` = retest (`O1`, `O2` … allowed) | `TestMode`, `Mode`, `Flow` |
-| Tester | Tester ID | `Tester`, `ATE` … |
-| Loadboard | Loadboard ID | `Loadboard`, `LB`, `DIB` … |
+| Tester | Tester / prober ID | `Tester`, `ATE`, `Prober` … |
+| Loadboard | Loadboard / probe card ID | `Loadboard`, `LB`, `DIB`, `Probe Card`, `PC` … |
 | Input | Optional; if missing, the sum of the bins is used | `Input`, `Qty`, `Total` |
 | HB*n* | Hard-bin counts | `HB1`, `HBIN1`, `BIN1`, `HB_01` |
 
@@ -120,6 +125,28 @@ ABC123,FT2,FINAL_YIELD,,,,97.0,
 | Min_Pct | Lower limit, for yield items (%) |
 
 If several rows match the same lot and bin, the **most specific row wins**: Product+Stage › Product › Stage › `*`.
+
+### 3.4 Trend alert rules CSV (optional)
+
+```csv
+Item,Basis,Method,Window,K,Direction,Enabled
+FIRST_YIELD,,SIGMA,8,3,LOW,Y
+FINAL_YIELD,,SIGMA,8,3,LOW,Y
+HB4,P,SIGMA,8,3,HIGH,Y
+HB7,P,PP,12,0.5,HIGH,N
+```
+
+You can also add and edit rules in the **Trend alerts** section and share them with **Export rules CSV**. The file can be dropped in together with the test summary (it is recognised by its `Method` and `Window` columns).
+
+| Column | Meaning |
+|---|---|
+| Item | `FIRST_YIELD`, `FINAL_YIELD`, or a bin (e.g. `HB4`) |
+| Basis | For bins: `P` (first pass) or `Final` |
+| Method | `SIGMA` = mean ± K standard deviations; `PP` = mean ± K percentage points; `REL` = mean ± K% of the mean |
+| Window | N = how many earlier points form the baseline (≥ 3) |
+| K | Number of σ, percentage points or %, depending on Method |
+| Direction | `LOW` / `HIGH` / `BOTH` |
+| Enabled | `Y` / `N` |
 
 ---
 
@@ -296,7 +323,7 @@ sequenceDiagram
 **Collapsible sections.** Click any section title (▾) to collapse or expand it, including the whole filter panel. The browser remembers which sections are collapsed.
 
 - **Bin 基準**: `First pass (P)` or `Final` (after retests). It affects the bin trend, Pareto and heatmap.
-- **Trend 單位**: groups the Yield trend, Bin trend and heatmap by **lot / day / week / month / quarter / year**.
+- **Trend 單位**: groups the Yield trend, Bin trend and heatmap by **lot / day / week / month / quarter / year** (WT data also **per wafer**).
   - Week = ISO week (Monday–Sunday, e.g. `2026-W05`). Quarter = `2026-Q1` (Jan–Mar). Year = `2026`.
   - Each point is a weighted yield: Σ good ÷ Σ P Input of all lots in that period. A lot belongs to the period of its P test date.
   - With more than 1,000 lots it switches from per-lot to daily automatically.
@@ -325,6 +352,15 @@ sequenceDiagram
 - **Compare by Product / Test Center**: each line = the selected bins combined for one product or test center (tick a single bin to see just that bin). Stacked bars are shown as grouped bars.
 - Dashed lines = SBL limits. They are shown when every lot in the view uses the same limit; filter by Product / Stage to see product-specific limits.
 
+### Trend alerts (moving limit)
+A fixed SBL limit does not catch "worse than usual". A moving limit uses the recent trend as its baseline; once a rule is defined, its alerts appear on the charts and in the list automatically.
+
+- **Rules** (in the **趨勢警示 / Trend alerts** section): item (First / Final Yield or any bin; for a bin also P or Final basis), method, window N, k, direction (low / high / both) and on / off. Changes apply immediately and are saved in the browser. Two rules come by default: First / Final Yield low, 3σ, N = 8.
+- **Calculation**: each point is compared with the **N earlier points that have data** (not itself): mean ± k·σ (sample standard deviation), ± k percentage points, or ± k% of the mean. With fewer than max(3, N/2) earlier points there is no limit yet.
+- A point = the chart's current **time unit** (lot / day / week / month / quarter / year) under the current **filters**. With **Compare by** on, each product / test center gets its own moving limit.
+- **On the charts**: on line charts an orange ring = alert and a thin dashed line in the same colour = the moving limit; bar and box charts show an orange ◆ at the top; hover for values. A bin rule ticks its bin automatically; the Bin trend shows only rules with the same basis as the current "Bin basis".
+- **List**: every alert, latest period first (marked "latest"), with CSV export. The KPI row also counts trend alerts.
+
 ### Pareto and heatmap
 ![Pareto](docs/images/06_pareto.png)
 ![Heatmap](docs/images/07_heatmap.png)
@@ -342,6 +378,17 @@ sequenceDiagram
 ### Lot table and bin config
 ![Lot table](docs/images/10_lot_table.png)
 ![Bin config](docs/images/11_bin_config.png)
+
+### Wafer-test (WT / CP) data
+Click **WT 範例 / WT sample** to try it. When the CSV has a **Wafer** column (one row per wafer):
+
+- **Each wafer is calculated on its own**: First / Final Yield, retest rounds (re-probes may be written `RP`, `RP1`, `RP2` …) and Final bins; a lot = the sum of its wafers. SBL is still judged per lot.
+- **Prober / Probe card**: when the columns are named `Prober` and `ProbeCard` (or `PC`), Tester / Loadboard are shown as Prober / Probe card everywhere (filters, performance, matrix, tables, exports).
+- **Per-wafer unit**: the Yield / Bin trends and the filter panel's Trend unit get a "Wafer" option, one point per wafer in test-time order; trend alerts then catch single bad wafers.
+- **Lot details**: tick "One row per wafer" to list wafers instead of lots; Export CSV follows (`wafer_yield_summary.csv`).
+- **By wafer number** chart: one box per wafer number (#1 … #25) showing the spread of that wafer's yield or a bin across lots. A number that is always off (e.g. wafer #1 with high contact fails) often points to probe-card soak, cassette position or the prober. Pick a lot to see a line of its wafers.
+- Without a Wafer column, all wafer features are hidden and the calculation is unchanged.
+- A wafer map needs die X / Y coordinates (die-level data); a summary file cannot provide them.
 
 ---
 
@@ -384,4 +431,4 @@ Chrome or Edge. Folder reading (📁) needs one of them. Opening files and drag 
 
 ---
 
-_Last updated: 2026-11-02_
+_Last updated: 2026-12-01_

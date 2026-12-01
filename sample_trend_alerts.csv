@@ -1,0 +1,5 @@
+Item,Basis,Method,Window,K,Direction,Enabled
+FIRST_YIELD,,SIGMA,8,3,LOW,Y
+FINAL_YIELD,,SIGMA,8,3,LOW,Y
+HB4,P,SIGMA,8,3,HIGH,Y
+HB7,P,SIGMA,8,3,HIGH,Y

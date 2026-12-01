@@ -1,0 +1,9 @@
+Bin,Description,Retestable,Pass
+HB1,Pass,Y,Y
+HB2,Contact,Y,N
+HB3,IDD,Y,N
+HB4,Scan,Y,N
+HB5,Leakage,Y,N
+HB6,Short,N,N
+HB7,Ink,N,N
+HB8,Other,Y,N

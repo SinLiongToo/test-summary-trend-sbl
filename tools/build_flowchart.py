@@ -13,6 +13,8 @@ sections = '\n'.join(
     f'<pre class="mermaid">{html.escape(code)}</pre>'
     f'<details><summary>Mermaid source</summary><pre class="src">{html.escape(code)}</pre></details></section>'
     for i, (t, code) in enumerate(blocks, 1))
+# 最後更新日期跟 README 結尾的 _Last updated: YYYY-MM-DD_ 一致
+updated = (re.findall(r'_Last updated: (\d{4}-\d{2}-\d{2})_', md) or ['?'])[-1]
 toc = ' · '.join(f'<a href="#d{i}">{html.escape(t)}</a>' for i, (t, _) in enumerate(blocks, 1))
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,6 +43,7 @@ button{{font:inherit;background:var(--page);color:var(--ink);border:1px solid va
 {sections}
 <p style="color:var(--ink2);font-size:12px">Generated from README.md by tools/build_flowchart.py — edit the README, then re-run the script.</p>
 </main>
+<footer style="text-align:center;color:var(--ink2);font-size:12.5px;padding:0 0 24px">最後更新 · Last updated: <time datetime="{updated}">{updated}</time></footer>
 <script>
 const saved=localStorage.getItem('flow.theme'); if(saved) document.documentElement.dataset.theme=saved;
 else if(matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme='dark';
