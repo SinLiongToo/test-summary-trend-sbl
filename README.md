@@ -333,7 +333,7 @@ sequenceDiagram
 
 - **Left:** how many lots broke each limit.
 - **Right:** the active limits, with how many lots broke each one.
-- **Below:** the hold list with each violation.
+- **Below:** the hold list with each violation. A lot with more than 3 violations shows the first 3 (wait-for-retest ones last); click **+N more** to expand and **less** to collapse.
 - **匯出 Hold 清單 CSV** exports the hold list.
 
 ### Yield trend
@@ -394,18 +394,18 @@ Click **WT 範例 / WT sample** to try it. When the CSV has a **Wafer** column (
 
 ## 6. Big data
 
-Measured in Chrome (headless) on this PC, with 32 bins per row:
+Measured in Chrome (headless) on this PC, with 12 bins per row and about 2.4 rows per lot (times vary up to about 2× with how busy the PC is):
 
-| Lots | CSV rows | File size | Load | Filter change | Browser memory |
-|---:|---:|---:|---:|---:|---:|
-| 10,000 | 20 k | 2 MB | 2 s | 1 s | 40 MB |
-| 50,000 | 98 k | 11 MB | 4 s | 1.5 s | 160 MB |
-| 200,000 | 394 k | 46 MB | 13 s | 5 s | 620 MB |
-| 500,000 | 986 k | 114 MB | 44 s | 20 s | 1.6 GB |
+| File size | CSV rows | Lots | Load | Filter change | Chart / unit change | Browser memory |
+|---:|---:|---:|---:|---:|---:|---:|
+| 55 MB | 0.6 M | 245 k | 10–22 s | 1–5 s | 0.3–2 s | 0.4 GB |
+| 220 MB | 2.4 M | 980 k | 40–70 s | 1–23 s | 0.5–9 s | 1.4 GB |
+| 400 MB | 4.3 M | 1.8 M | ~3 min | 16–41 s | 4–14 s | 2.6 GB |
 
-- **Comfortable** up to about **200,000 lots / 50 MB**. It still works at 1M rows, but slowly.
+- Test summary files over 8 MB are **read in 16 MB chunks**, so the whole text is never held in memory; reading, lot calculation and the SBL check show a progress %.
+- Only what changed is redrawn: switching chart type or time unit does not recompute the KPIs, tables or tester performance. Above 20,000 lots, sections outside the screen are drawn when you scroll near them.
+- A Chrome tab can use about 4 GB of memory, so **about 400–500 MB is the limit**. For bigger histories, keep one folder per period (e.g. per quarter), or narrow the date range first.
 - Tables show the first 1,000 rows (sorted over all data), and the heatmap shows the latest 400 rows. **Export CSV** always contains everything.
-- For very large histories, keep one folder per period (e.g. per quarter), or filter by date.
 
 ---
 

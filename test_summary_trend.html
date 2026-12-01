@@ -70,6 +70,9 @@ svg .val{fill:var(--text-primary);font-size:11.5px}
 #tip i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
 table{border-collapse:collapse;width:100%;font-size:12.5px}
 th,td{padding:4px 7px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vcell.vopen{white-space:normal;min-width:360px;max-width:640px}
+.vcell .tag{margin:1px 0}
+.vmore{padding:0 8px;font-size:11.5px;border-radius:10px;margin-left:4px;vertical-align:middle}
 th{position:sticky;top:0;background:var(--surface-2);color:var(--text-secondary);font-weight:600;cursor:pointer;user-select:none;z-index:1}
 td.l,th.l{text-align:left}
 .tablewrap{max-height:520px;overflow:auto;border:1px solid var(--border);border-radius:8px}
@@ -715,8 +718,8 @@ HB7,P,PP,12,0.5,HIGH,N</pre>
 
         <h3 id="d5-2"><span class="zh">5.2 SBL / Hold lots</span><span class="en">5.2 SBL / Hold lots</span></h3>
         <figure class="shot"><img src="docs/images/03_sbl_hold.png" alt="SBL hold" width="1264" height="1003" loading="lazy"></figure>
-        <ul class="zh"><li><b>左</b>：各 limit 超限的 lot 數。</li><li><b>右</b>：生效中的 limit 與超限 lot 數。</li><li><b>下</b>：Hold 清單與每筆違規。</li><li><b>匯出 Hold 清單 CSV</b> 匯出清單。</li></ul>
-        <ul class="en"><li><b>Left:</b> how many lots broke each limit.</li><li><b>Right:</b> the active limits, with how many lots broke each one.</li><li><b>Below:</b> the hold list with each violation.</li><li><b>Export hold list CSV</b> exports the list.</li></ul>
+        <ul class="zh"><li><b>左</b>：各 limit 超限的 lot 數。</li><li><b>右</b>：生效中的 limit 與超限 lot 數。</li><li><b>下</b>：Hold 清單與每筆違規；違規超過 3 項時只顯示前 3 項（待重測的排在後面），按 <b>+N 項</b> 展開、<b>收合</b> 收回。</li><li><b>匯出 Hold 清單 CSV</b> 匯出清單。</li></ul>
+        <ul class="en"><li><b>Left:</b> how many lots broke each limit.</li><li><b>Right:</b> the active limits, with how many lots broke each one.</li><li><b>Below:</b> the hold list with each violation. A lot with more than 3 violations shows the first 3 (wait-for-retest ones last); click <b>+N more</b> to expand and <b>less</b> to collapse.</li><li><b>Export hold list CSV</b> exports the list.</li></ul>
 
         <h3 id="d5-3">5.3 Yield trend</h3>
         <figure class="shot"><img src="docs/images/04_yield_trend.png" alt="Yield trend" width="1264" height="414" loading="lazy"></figure>
@@ -797,26 +800,27 @@ HB7,P,PP,12,0.5,HIGH,N</pre>
 
       <div class="card" id="d6">
         <h2><span class="zh">6. 大量資料</span><span class="en">6. Big data</span></h2>
-        <p class="zh">在本機 Chrome（headless）實測，每列 32 個 bin：</p>
-        <p class="en">Measured in Chrome (headless) on this PC, with 32 bins per row:</p>
+        <p class="zh">在本機 Chrome（headless）實測，每列 12 個 bin、平均每 lot 2.4 列（時間會因電腦忙碌程度差到約 2 倍）：</p>
+        <p class="en">Measured in Chrome (headless) on this PC, with 12 bins per row and about 2.4 rows per lot (times vary up to about 2× with how busy the PC is):</p>
         <div class="tablewrap"><table class="num">
-          <thead><tr><th>Lots</th><th><span class="zh">CSV 列數</span><span class="en">CSV rows</span></th><th><span class="zh">檔案大小</span><span class="en">File size</span></th><th><span class="zh">載入</span><span class="en">Load</span></th><th><span class="zh">變更篩選</span><span class="en">Filter change</span></th><th><span class="zh">瀏覽器記憶體</span><span class="en">Browser memory</span></th></tr></thead>
+          <thead><tr><th><span class="zh">檔案大小</span><span class="en">File size</span></th><th><span class="zh">CSV 列數</span><span class="en">CSV rows</span></th><th>Lots</th><th><span class="zh">載入</span><span class="en">Load</span></th><th><span class="zh">變更篩選</span><span class="en">Filter change</span></th><th><span class="zh">換圖表 / 單位</span><span class="en">Chart / unit change</span></th><th><span class="zh">瀏覽器記憶體</span><span class="en">Browser memory</span></th></tr></thead>
           <tbody>
-            <tr><td>10,000</td><td>20 k</td><td>2 MB</td><td>2 s</td><td>1 s</td><td>40 MB</td></tr>
-            <tr><td>50,000</td><td>98 k</td><td>11 MB</td><td>4 s</td><td>1.5 s</td><td>160 MB</td></tr>
-            <tr><td>200,000</td><td>394 k</td><td>46 MB</td><td>13 s</td><td>5 s</td><td>620 MB</td></tr>
-            <tr><td>500,000</td><td>986 k</td><td>114 MB</td><td>44 s</td><td>20 s</td><td>1.6 GB</td></tr>
+            <tr><td>55 MB</td><td>0.6 M</td><td>245 k</td><td>10–22 s</td><td>1–5 s</td><td>0.3–2 s</td><td>0.4 GB</td></tr>
+            <tr><td>220 MB</td><td>2.4 M</td><td>980 k</td><td>40–70 s</td><td>1–23 s</td><td>0.5–9 s</td><td>1.4 GB</td></tr>
+            <tr><td>400 MB</td><td>4.3 M</td><td>1.8 M</td><td>~3 min</td><td>16–41 s</td><td>4–14 s</td><td>2.6 GB</td></tr>
           </tbody>
         </table></div>
         <ul class="zh">
-          <li>約 <b>200,000 lots / 50 MB</b> 以內使用順暢；100 萬列仍可用，但較慢。</li>
+          <li>超過 8 MB 的 test summary 會<b>分段讀取</b>（每段 16 MB），不必把整份文字放在記憶體；讀取、計算 lot、SBL 判定時畫面顯示進度 %。</li>
+          <li>只重畫有變的部分：換圖表類型或時間單位時，KPI、表格、Tester 表現等不重算；超過 20,000 lot 時，畫面外的區塊等捲到附近才畫。</li>
+          <li>Chrome 一個分頁大約可用 4 GB 記憶體，所以<b>約 400–500 MB 是上限</b>。更大的歷史資料請依期間分資料夾（例如每季），或先用日期縮小範圍。</li>
           <li>表格顯示前 1,000 列（排序以全部資料計算），熱圖顯示最新 400 列；<b>匯出 CSV</b> 一律包含全部資料。</li>
-          <li>歷史資料很大時，建議每個期間一個資料夾（例如每季），或用日期篩選。</li>
         </ul>
         <ul class="en">
-          <li><b>Comfortable</b> up to about <b>200,000 lots / 50 MB</b>. It still works at 1M rows, but slowly.</li>
+          <li>Test summary files over 8 MB are <b>read in 16 MB chunks</b>, so the whole text is never held in memory; reading, lot calculation and the SBL check show a progress %.</li>
+          <li>Only what changed is redrawn: switching chart type or time unit does not recompute the KPIs, tables or tester performance. Above 20,000 lots, sections outside the screen are drawn when you scroll near them.</li>
+          <li>A Chrome tab can use about 4 GB of memory, so <b>about 400–500 MB is the limit</b>. For bigger histories, keep one folder per period (e.g. per quarter), or narrow the date range first.</li>
           <li>Tables show the first 1,000 rows (sorted over all data), and the heatmap shows the latest 400 rows. <b>Export CSV</b> always contains everything.</li>
-          <li>For very large histories, keep one folder per period (e.g. per quarter), or filter by date.</li>
         </ul>
       </div>
 
@@ -984,7 +988,7 @@ const S={
   rows:[], warnLoad:[], files:[], srcLabel:'',
   binCfg:new Map(), cfgSrc:'預設', sbl:[], sblSrc:'',
   dirHandle:null, dirSig:'', autoTimer:null,
-  binSlot:new Map(), perfDim:'tester', sort:{lot:{k:'date',d:1},perf:{k:'name',d:1}},
+  binSlot:new Map(), sblOpen:new Set(), perfDim:'tester', sort:{lot:{k:'date',d:1},perf:{k:'name',d:1}},
   lots:[], lotsF:[], allBins:[], nm:{tester:'Tester',lb:'Loadboard'}, hasWafer:false
 };
 const SLOTS=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
@@ -1053,18 +1057,31 @@ function mapHeader(head){
   n.forEach((h,i)=>{ const r=h.match(/^(hb|hbin|hardbin|bin)0*(\d+)$/); if(r) m.bins[String(+r[2])]=i; });
   return m;
 }
+/* 最常見的 YYYY/MM/DD[ HH:MM[:SS]]（/ - . 皆可）：逐字元解析，不用 regex（大檔快很多）；其他格式回傳 undefined 走完整解析 */
+function parseDateFast(s){
+  const n=s.length; let i=0;
+  const num=(max)=>{ let v=0,c0=i; while(i<n&&i-c0<max){ const c=s.charCodeAt(i); if(c<48||c>57) break; v=v*10+c-48; i++; } return i>c0?v:-1; };
+  const y=num(4); if(i!==4) return undefined; const sep=s[i]; if(sep!=='/'&&sep!=='-'&&sep!=='.') return undefined; i++;
+  const mo=num(2); if(mo<0||s[i]!==sep) return undefined; i++; const d=num(2); if(d<0) return undefined;
+  if(i===n) return Date.UTC(y,mo-1,d);
+  if(s[i]!==' '&&s[i]!=='T') return undefined; while(i<n&&(s[i]===' '||s[i]==='T')) i++;
+  const h=num(2); if(h<0||s[i]!==':') return undefined; i++; const m0=i, mi=num(2); if(i-m0!==2) return undefined;   // 分鐘一定兩位數（和完整解析一致）
+  let se=0; if(s[i]===':'){ i++; se=num(2); if(se<0) return undefined; }
+  return i===n?Date.UTC(y,mo-1,d,h,mi,se):undefined;
+}
+const RE_YMD=new RegExp('^(\\d{4})[\\/\\-\\.](\\d{1,2})[\\/\\-\\.](\\d{1,2})(?:[ T]+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?)?'), RE_MDY=new RegExp('^(\\d{1,2})[\\/\\-](\\d{1,2})[\\/\\-](\\d{4})(?:[ T]+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?)?');
 function parseDate(s){
   s=String(s||'').trim(); if(!s) return null;
+  const f=parseDateFast(s); if(f!==undefined) return f;
   if(/^\d{5}(\.\d+)?$/.test(s)){ const v=+s; if(v>20000&&v<80000) return Math.round((v-25569)*864e5/6e4)*6e4; }  // Excel 序號日期
   // 上午/下午/AM/PM：先取出，再從字串移除
   const pm=/下午|晚上|\bpm\b/i.test(s), am=/上午|早上|凌晨|\bam\b/i.test(s);
   s=s.replace(/上午|下午|早上|晚上|凌晨|\b[ap]m\b/ig,' ').replace(/\s+/g,' ').trim();
   const hr=(h)=>{ h=+(h||0); if(pm&&h<12) h+=12; if(am&&h===12) h=0; return h; };
-  const tm='(?:[ T]+(\\d{1,2}):(\\d{2})(?::(\\d{2}))?)?';
-  let r=s.match(new RegExp('^(\\d{4})[\\/\\-\\.](\\d{1,2})[\\/\\-\\.](\\d{1,2})'+tm));
+  let r=s.match(RE_YMD);
   if(!r) r=s.match(/^(\d{4})(\d{2})(\d{2})(?:[ T_]?(\d{2})(\d{2})(\d{2})?)?/);
   if(r) return Date.UTC(+r[1],+r[2]-1,+r[3],hr(r[4]),+(r[5]||0),+(r[6]||0));
-  r=s.match(new RegExp('^(\\d{1,2})[\\/\\-](\\d{1,2})[\\/\\-](\\d{4})'+tm)); // MM/DD/YYYY
+  r=s.match(RE_MDY); // MM/DD/YYYY
   if(r) return Date.UTC(+r[3],+r[1]-1,+r[2],hr(r[4]),+(r[5]||0),+(r[6]||0));
   const t=Date.parse(s); return isNaN(t)?null:t;
 }
@@ -1101,29 +1118,58 @@ function parseBinCfg(table){
   if(![...cfg.values()].some(c=>c.pass)){ const c=cfg.get('1')||{desc:'Pass',retest:true}; c.pass=true; cfg.set('1',c); }
   return cfg;
 }
-function parseSummary(table,src,warn){
-  const head=table[0]; const m=mapHeader(head); const out=[];
+/* test summary 一列 → row 物件。makeRowParser 給整張表與大檔分段讀取共用 */
+function makeRowParser(head,src,warn){
+  const m=mapHeader(head), out=[], bk=Object.keys(m.bins), bi=bk.map(b=>m.bins[b]), nb=bk.length, modeC=new Map();
   if(m.mode==null) warn.push(T(`${src}：找不到 TestMode 欄位，全部視為 P（第一次測）`,`${src}: no TestMode column; every row is treated as P (first test)`));
   if(m.lot==null) warn.push(T(`${src}：找不到 Lot 欄位，O 會歸到前一筆相同 Product/Stage 的 P`,`${src}: no Lot column; each O row goes to the previous P row with the same Product/Stage`));
-  let lastLot={}; let autoLot=0;
-  table.slice(1).forEach((r,ri)=>{
-    const g=(k)=>m[k]!=null?String(r[m[k]]??'').trim():'';
+  const lastLot={}; let autoLot=0;
+  const IN=new Map(), I=(v)=>{ let x=IN.get(v); if(x===undefined){ x=Array.from(v).join(''); IN.set(x,x); } return x; };   // 同一個值只存一份（也避免子字串拖住整段原始文字）
+  const numv=(x)=>{ let v=+x; if(v!==v){ v=parseFloat(String(x).replace(/,/g,'')); } return isFinite(v)?v:0; };
+  const add=(r,ri)=>{
+    const g=(k)=>{ const i=m[k]; if(i==null) return ''; const v=r[i]; return v==null?'':v.trim(); };
     const bins={}; let sum=0;
-    for(const [b,i] of Object.entries(m.bins)){ const v=parseFloat(String(r[i]).replace(/,/g,'')); const x=isFinite(v)?v:0; bins[b]=x; sum+=x; }
+    for(let j=0;j<nb;j++){ const x=numv(r[bi[j]]); bins[bk[j]]=x; sum+=x; }
     const modeRaw=(g('mode')||'P').toUpperCase();
-    let mode=null, round=0;
-    if(/^P|^FIRST|^FP/.test(modeRaw)) mode='P';
-    else if(/^(O|R|RT|RETEST)/.test(modeRaw)){ mode='O'; const d=modeRaw.match(/(\d+)/); round=d?+d[1]:0; }
-    if(!mode){ warn.push(T(`${src} 第 ${ri+2} 列：無法辨識 TestMode「${modeRaw}」，已略過`,`${src} row ${ri+2}: unknown TestMode "${modeRaw}", skipped`)); return; }
-    const product=g('product')||'(none)', stage=g('stage')||'(none)';
-    const ps=product+'|'+stage;
-    let lot=g('lot');
-    if(!lot){ if(mode==='P'){ lot='#'+(++autoLot); lastLot[ps]=lot; } else lot=lastLot[ps]||'#?'; }
-    let input=sum;
-    if(m.input!=null){ const v=parseFloat(String(r[m.input]).replace(/,/g,'')); if(isFinite(v)&&v>0){ input=v; if(Math.abs(v-sum)>0.5) warn.push(T(`${src} 第 ${ri+2} 列（${lot} ${modeRaw}）：Input ${v} ≠ bin 加總 ${sum}，以 bin 加總計算`,`${src} row ${ri+2} (${lot} ${modeRaw}): Input ${v} ≠ sum of bins ${sum}; the sum of bins is used`)); } }
-    out.push({src,idx:ri,dateRaw:g('date'),t:parseDate(g('date')),lot,product,stage,mode,modeRaw,round,wafer:g('wafer'),site:g('site')||'(none)',tester:g('tester')||'(none)',lb:g('lb')||'(none)',bins,input:sum});
-  });
-  return out;
+    let md=modeC.get(modeRaw);
+    if(md===undefined){ if(/^P|^FIRST|^FP/.test(modeRaw)) md=['P',0]; else if(/^(O|R|RT|RETEST)/.test(modeRaw)){ const d=modeRaw.match(/(\d+)/); md=['O',d?+d[1]:0]; } else md=null; modeC.set(modeRaw,md); }
+    if(!md){ warn.push(T(`${src} 第 ${ri+2} 列：無法辨識 TestMode「${modeRaw}」，已略過`,`${src} row ${ri+2}: unknown TestMode "${modeRaw}", skipped`)); return; }
+    const mode=md[0], round=md[1];
+    const product=I(g('product')||'(none)'), stage=I(g('stage')||'(none)');
+    let lot=I(g('lot'));
+    if(!lot){ const ps=product+'|'+stage; if(mode==='P'){ lot='#'+(++autoLot); lastLot[ps]=lot; } else lot=lastLot[ps]||'#?'; }
+    if(m.input!=null){ const v=numv(r[m.input]); if(v>0&&Math.abs(v-sum)>0.5) warn.push(T(`${src} 第 ${ri+2} 列（${lot} ${modeRaw}）：Input ${v} ≠ bin 加總 ${sum}，以 bin 加總計算`,`${src} row ${ri+2} (${lot} ${modeRaw}): Input ${v} ≠ sum of bins ${sum}; the sum of bins is used`)); }
+    out.push({src,idx:ri,t:parseDate(g('date')),lot,product,stage,mode,round,wafer:I(g('wafer')),site:I(g('site')||'(none)'),tester:I(g('tester')||'(none)'),lb:I(g('lb')||'(none)'),bins,input:sum,good:0});
+  };
+  return {add,out,bins:bk};
+}
+function parseSummary(table,src,warn){
+  const P=makeRowParser(table[0],src,warn);
+  for(let i=1;i<table.length;i++) P.add(table[i],i-1);
+  P.out.binCols=P.bins; return P.out;
+}
+/* 引號欄位（單行）："a,b","x""y" */
+function splitQuoted(line,delim){ const out=[]; let f='',q=false;
+  for(let i=0;i<line.length;i++){ const c=line[i];
+    if(q){ if(c==='"'){ if(line[i+1]==='"'){ f+='"'; i++; } else q=false; } else f+=c; }
+    else if(c==='"') q=true; else if(c===delim){ out.push(f); f=''; } else f+=c; }
+  out.push(f); return out; }
+/* 大檔：16 MB 一段解碼、逐行轉 row，不保留整份文字與整張表；每段更新進度。
+   有跨行的引號欄位（極少見）時丟出 'MULTILINE'，改用一般讀法 */
+async function streamSummary(f,buf,enc,warn){
+  const dec=new TextDecoder(enc,{fatal:enc==='utf-8'}), CH=16<<20, N=buf.byteLength;
+  let rest='', P=null, delim=',', ri=-1, head=null;
+  const line=(ln)=>{ if(ln.trim()==='') return;
+    if(!head){ ln=ln.replace(/^\uFEFF/,''); const cnt=(ch)=>ln.split(ch).length; delim=[',','\t',';'].sort((a,b)=>cnt(b)-cnt(a))[0]; head=ln.indexOf('"')<0?ln.split(delim):splitQuoted(ln,delim); P=makeRowParser(head,f.name,warn); return; }
+    let r; if(ln.indexOf('"')<0) r=ln.split(delim); else { if((ln.split('"').length-1)%2) throw new Error('MULTILINE'); r=splitQuoted(ln,delim); }
+    P.add(r,++ri); };
+  for(let p=0;p<N;p+=CH){
+    const last=p+CH>=N, sch=rest+dec.decode(new Uint8Array(buf,p,Math.min(CH,N-p)),{stream:!last});
+    let a=0,e; while((e=sch.indexOf('\n',a))>=0){ line(sch.charCodeAt(e-1)===13?sch.slice(a,e-1):sch.slice(a,e)); a=e+1; }
+    rest=sch.slice(a); if(last&&rest){ line(rest.endsWith('\r')?rest.slice(0,-1):rest); rest=''; }
+    await busy(L(`讀取中… ${f.name}（${Math.min(100,Math.round((p+CH)/N*100))}%，${(ri+1).toLocaleString()} 筆）`,`Reading… ${f.name} (${Math.min(100,Math.round((p+CH)/N*100))}%, ${(ri+1).toLocaleString()} rows)`));
+  }
+  P.out.binCols=P.bins; return P.out;
 }
 
 /* ========================= Bin 設定 ========================= */
@@ -1188,6 +1234,7 @@ function rulesForRaw(product,stage){
   }
   return [...best.values()].map(x=>x.r);
 }
+const SBL_OK=[];
 function evalSBL(l){
   const rules=rulesFor(l.product,l.stage); const viol=[];
   const pending=l.warn.includes(NOT_RT);
@@ -1204,19 +1251,29 @@ function evalSBL(l){
     if(parts.length) viol.push({rule:r,item:r.item,basis:r.basis,pend:r.basis==='F'&&pending,text:T(`${binName(r.item)}${tag} ${parts.join('、')}`,`${binName(r.item)}${tag} ${parts.join(', ')}`)});
   }
   const hold=viol.length>0;
-  return {rules:rules.length,viol,hold,status:!rules.length?'NA':hold?(viol.every(v=>v.pend)?'PEND':'HOLD'):'PASS'};
+  if(!hold){ const k=rules.length; return SBL_OK[k]||(SBL_OK[k]=Object.freeze({rules:k,viol:Object.freeze([]),hold:false,status:k?'PASS':'NA'})); }   // 沒違規的 lot 共用同一個結果物件
+  return {rules:rules.length,viol,hold,status:viol.every(v=>v.pend)?'PEND':'HOLD'};
 }
 const sblBadge=(st)=>st==='HOLD'?'<span class="st-hold">● HOLD</span>':st==='PEND'?`<span class="st-pend">◐ ${L('待重測','wait retest')}</span>`:st==='PASS'?'<span class="st-good">✓ PASS</span>':`<span class="muted">– ${L('無 limit','no limit')}</span>`;
 
 /* ========================= 載入 ========================= */
 const busy=(msg)=>new Promise(r=>{ const el=$('busy'); el.textContent=msg||''; el.classList.toggle('hidden',!msg); requestAnimationFrame(()=>setTimeout(r,0)); });   // 先讓畫面更新再做重的工作
 async function ingest(files,label){
-  const warn=[]; let rows=[]; let gotCfg=false; let nm=null;
+  const warn=[]; let rows=[]; let gotCfg=false; let nm=null; const hdrBins=new Set();
   try{
     for(const f of files){
       await busy(L(`讀取中… ${f.name}（${(f.size/1e6).toFixed(1)} MB）`,`Reading… ${f.name} (${(f.size/1e6).toFixed(1)} MB)`));
-      const text=decode(await f.arrayBuffer());
-      const table=parseCSV(text);
+      const buf=await f.arrayBuffer();
+      if(buf.byteLength>BIG_FILE){   // 大檔：先看表頭，是 test summary 就分段讀
+        const enc=isUtf8(buf)?'utf-8':'big5', headTxt=new TextDecoder(enc).decode(new Uint8Array(buf,0,Math.min(buf.byteLength,1<<16))).replace(/^\uFEFF/,'');
+        const h1=headTxt.split(/\r?\n/,1)[0], ht=parseCSV(h1+'\n'+h1);
+        if(classify(ht)==='summary'){ const hm=mapHeader(ht[0]), hn=(i)=>i==null?'':norm(ht[0][i]);
+          nm={tester:/^prober/.test(hn(hm.tester))?'Prober':'Tester',lb:/^(probecard|pc|card)/.test(hn(hm.lb))?'Probe card':'Loadboard'};
+          let part=null; try{ part=await streamSummary(f,buf,enc,warn); }catch(e){ if(e.message!=='MULTILINE') throw e; }
+          if(part){ rows=rows.length?rows.concat(part):part; (part.binCols||[]).forEach(b=>hdrBins.add(b)); continue; } }
+      }
+      let text=decode(buf);
+      const table=parseCSV(text); text=null;
       if(table.length<2){ warn.push(T(`${f.name}：沒有資料列`,`${f.name}: no data rows`)); continue; }
       const kind=classify(table);
       if(kind==='sbl'){ S.sbl=parseSBL(table,f.name,warn); S.sblSrc=f.name; gotCfg=true; saveSBL(); }
@@ -1224,18 +1281,20 @@ async function ingest(files,label){
       else if(kind==='bincfg'){ S.binCfg=parseBinCfg(table); S.cfgSrc=f.name; gotCfg=true; saveCfg(); }
       else if(kind==='summary'){ const hm=mapHeader(table[0]), hn=(i)=>i==null?'':norm(table[0][i]);   // WT：Prober / Probe card 的名稱跟著欄位走
         nm={tester:/^prober/.test(hn(hm.tester))?'Prober':'Tester',lb:/^(probecard|pc|card)/.test(hn(hm.lb))?'Probe card':'Loadboard'};
-        const part=parseSummary(table,f.name,warn); rows=rows.length?rows.concat(part):part; }   // 不用 push(...大陣列)
+        const part=parseSummary(table,f.name,warn); rows=rows.length?rows.concat(part):part; part.binCols.forEach(b=>hdrBins.add(b)); }   // 不用 push(...大陣列)
       else warn.push(T(`${f.name}：無法判斷檔案類型（找不到 HB 欄位或 Bin 欄位），已略過`,`${f.name}: unknown file type (no HB or Bin column), skipped`));
     }
-    if(rows.length){ S.rows=rows; S.files=files.map(f=>f.name); S.srcLabel=label; S.nm=nm||{tester:'Tester',lb:'Loadboard'}; }
+    if(rows.length){ S.rows=rows; S.hdrBins=hdrBins; S.files=files.map(f=>f.name); S.srcLabel=label; S.nm=nm||{tester:'Tester',lb:'Loadboard'}; }
     else if(!gotCfg){ warn.push(T('沒有讀到任何 test summary 資料','No test summary data was read')); }
     S.warnLoad=warn;
-    if(S.rows.length){ await busy(L(`計算中… ${S.rows.length.toLocaleString()} 筆`,`Calculating… ${S.rows.length.toLocaleString()} rows`)); refreshAll(rows.length>0); }
+    if(S.rows.length){ await busy(L(`計算中… ${S.rows.length.toLocaleString()} 筆`,`Calculating… ${S.rows.length.toLocaleString()} rows`)); await refreshAllAsync(rows.length>0); }
     else if(gotCfg&&!warn.length) alert(L('已載入設定檔（Bin 設定 / SBL limit / 趨勢警示規則），請再讀取 test summary CSV。','Settings loaded (bin config / SBL limits / trend alert rules). Now open a test summary CSV.'));
     else showWarnOnly();
   }catch(e){ alert(L('讀取失敗：','Read failed: ')+e.message); }
   finally{ await busy(''); }
 }
+const BIG_FILE=8<<20;   // 超過 8 MB 的 test summary 用分段讀取
+function isUtf8(buf){ const d=new TextDecoder('utf-8',{fatal:true}), CH=16<<20; try{ for(let p=0;p<buf.byteLength;p+=CH) d.decode(new Uint8Array(buf,p,Math.min(CH,buf.byteLength-p)),{stream:p+CH<buf.byteLength}); return true; }catch(e){ return false; } }
 function showWarnOnly(){ if(S.warnLoad.length) alert(S.warnLoad.join('\n')); }
 
 /* ========================= 計算 ========================= */
@@ -1284,30 +1343,36 @@ function calcUnit(rs){
   const rem=pIn-fGood-counted;
   if(rem>0.5) fBins.NR=rem; else if(rem<-0.5) lw.push(T(`Final fail 加總比 P Input 多 ${-rem}（重測數量可能重複）`,`Final fails exceed P Input by ${-rem} (retest rows may be duplicated)`));
   if(retestFailOf(pBins)>0&&!rounds.length) lw.push(NOT_RT);
-  const tP=P.map(r=>r.t).filter(t=>t!=null);
-  return {P,rounds,nRounds:rounds.length,pBins,pIn,pGood,oIn,oGood,fGood,fBins,fy:pIn?pGood/pIn:null,fny:pIn?fGood/pIn:null,t:tP.length?Math.min(...tP):null,
-    sites:[...new Set(P.map(r=>r.site))], testers:[...new Set(P.map(r=>r.tester))], lbs:[...new Set(P.map(r=>r.lb))], warn:lw};
+  let t=null; for(const r of P) if(r.t!=null&&(t==null||r.t<t)) t=r.t;
+  return {P,rounds,nRounds:rounds.length,pBins,pIn,pGood,oIn,oGood,fGood,fBins,fy:pIn?pGood/pIn:null,fny:pIn?fGood/pIn:null,t,
+    sites:uq(P,'site'), testers:uq(P,'tester'), lbs:uq(P,'lb'), warn:lw.length?lw:NOWARN};
 }
+const NOWARN=Object.freeze([]);
+const ONE=new Map(), one1=(v)=>{ let a=ONE.get(v); if(!a){ a=Object.freeze([v]); ONE.set(v,a); } return a; };
+const uqa=(us,k)=>{ const o=[]; for(const u of us) for(const v of u[k]) if(!o.includes(v)) o.push(v); return o.length===1?one1(o[0]):o; };
+const uq=(rs,k)=>{ if(rs.length===1) return one1(rs[0][k]); const o=[]; for(const r of rs){ const v=r[k]; if(!o.includes(v)) o.push(v); } return o.length===1?one1(o[0]):o; };   // 小陣列去重，比 Set 省
 const wNum=(w)=>{ const m=String(w).match(/(\d+)\s*$/); return m?+m[1]:null; };
-function computeLots(){
+/* 逐 lot 計算；generator：大資料時每 20000 lot 交還一次讓畫面顯示進度 */
+function* lotsGen(res){
   for(const r of S.rows) r.good=goodOf(r.bins);
-  const warn=[]; const map=new Map();
-  for(const r of S.rows){ const k=r.product+'|'+r.stage+'|'+r.lot; if(!map.has(k)) map.set(k,[]); map.get(k).push(r); }
-  const lots=[];
+  const warn=res.warn, lots=res.lots; const map=new Map();
+  for(const r of S.rows){ const k=r.product+'|'+r.stage+'|'+r.lot; let a=map.get(k); if(!a) map.set(k,a=[]); a.push(r); }
+  let n=0; const N=map.size;
   for(const [key,rs] of map){
+    if(++n%20000===0) yield n/N;
     const lotName=rs[0].lot, zh=`Lot ${lotName}（${rs[0].product}/${rs[0].stage}）`, en=`Lot ${lotName} (${rs[0].product}/${rs[0].stage})`;
     const base={key,lot:lotName,product:rs[0].product,stage:rs[0].stage}; let l;
     if(!rs.some(r=>r.wafer)){
       const u=calcUnit(rs); if(!u){ warn.push(T(`${zh} 只有重測資料、沒有 P，未列入計算`,`${en} has retest rows but no P; not counted`)); continue; }
       u.warn.forEach(w=>{ if(w!==NOT_RT) warn.push(T(`${zh}：${w.zh}`,`${en}: ${w.en}`)); });
-      l={...base,...u};
+      l=Object.assign(u,base);
     } else {   // WT：每片 wafer 各自算 First / Final 與重測分輪，lot = 各 wafer 加總
       const wm=new Map(); for(const r of rs){ const w=r.wafer||'?'; if(!wm.has(w)) wm.set(w,[]); wm.get(w).push(r); }
       const ws=[], lw=[];
       for(const [w,wr] of wm){ const u=calcUnit(wr);
         if(!u){ warn.push(T(`${zh} wafer ${w}：只有重測資料、沒有 P，未列入計算`,`${en} wafer ${w}: retest rows but no P; not counted`)); continue; }
         u.warn.forEach(x=>{ if(x===NOT_RT) return; const t=T(`wafer ${w}：${x.zh}`,`wafer ${w}: ${x.en}`); lw.push(t); warn.push(T(`${zh} ${t.zh}`,`${en} ${t.en}`)); });
-        ws.push({...base,...u,key:key+'|'+w,wafer:w,wno:wNum(w)}); }
+        ws.push(Object.assign(u,base,{key:key+'|'+w,wafer:w,wno:wNum(w)})); }
       if(!ws.length) continue;
       ws.sort((a,b)=>(a.wno??Infinity)-(b.wno??Infinity)||COLL.compare(a.wafer,b.wafer));
       const sum=(f)=>ws.reduce((a,u)=>a+u[f],0), pBins={}, fBins={}; ws.forEach(u=>{ addBins(pBins,u.pBins); addBins(fBins,u.fBins); });
@@ -1315,18 +1380,18 @@ function computeLots(){
       if(ws.some(u=>u.warn.includes(NOT_RT))) lw.push(NOT_RT);
       l={...base,P:ws.flatMap(u=>u.P),rounds:ws.flatMap(u=>u.rounds),nRounds:Math.max(...ws.map(u=>u.nRounds)),pBins,pIn,pGood,oIn:sum('oIn'),oGood:sum('oGood'),fGood,fBins,
         fy:pIn?pGood/pIn:null,fny:pIn?fGood/pIn:null,t:tt.length?Math.min(...tt):null,
-        sites:[...new Set(ws.flatMap(u=>u.sites))],testers:[...new Set(ws.flatMap(u=>u.testers))],lbs:[...new Set(ws.flatMap(u=>u.lbs))],warn:lw,wafers:ws};
+        sites:uqa(ws,'sites'),testers:uqa(ws,'testers'),lbs:uqa(ws,'lbs'),warn:lw,wafers:ws};
     }
     lots.push(l);
   }
   lots.sort((a,b)=>(a.t??Infinity)-(b.t??Infinity)||COLL.compare(a.lot,b.lot));
-  return {lots,warn};
 }
+function computeLots(){ const res={lots:[],warn:[]}; for(const _ of lotsGen(res)); return res; }
 
 /* ========================= 篩選 ========================= */
 const COLL=new Intl.Collator(undefined,{numeric:true});   // 比 localeCompare(…,{numeric}) 快很多
 const uniq=(a)=>[...new Set(a)].sort((x,y)=>COLL.compare(String(x),String(y)));
-const ymd=(t)=>{ const d=new Date(t); return d.toISOString().slice(0,10); };
+const YMD=new Map(); const ymd=(t)=>{ const k=Math.floor(t/864e5); let v=YMD.get(k); if(v===undefined){ v=new Date(k*864e5).toISOString().slice(0,10); if(YMD.size<200000) YMD.set(k,v); } return v; };
 
 /* 多選篩選：S.f[key] = null（全部）或 Set（只含勾選的值） */
 const FDEF=[['product','Product'],['site','Test Center'],['stage','Stage'],['tester','Tester'],['lb','Loadboard'],['bin','Bin'],['sbl','SBL']];
@@ -1337,7 +1402,8 @@ S.f={}; S.fOpts={}; S.fOpen=JSON.parse(localStorage.getItem('tsbl.fopen')||'{"pr
 function buildFilterOptions(){
   const cnt=(vals)=>{ const m=new Map(); for(const v of vals) m.set(v,(m.get(v)||0)+1); return m; };
   const L=S.lots;
-  const o={product:cnt(L.map(l=>l.product)),site:cnt(L.flatMap(l=>l.sites)),stage:cnt(L.map(l=>l.stage)),tester:cnt(L.flatMap(l=>l.testers)),lb:cnt(L.flatMap(l=>l.lbs))};
+  const o={product:new Map(),site:new Map(),stage:new Map(),tester:new Map(),lb:new Map()}, inc=(m,v)=>m.set(v,(m.get(v)||0)+1);
+  for(const l of L){ inc(o.product,l.product); inc(o.stage,l.stage); for(const v of l.sites) inc(o.site,v); for(const v of l.testers) inc(o.tester,v); for(const v of l.lbs) inc(o.lb,v); }
   const tP=totals(L).P, tF=totals(L).F; const bm=new Map();
   for(const b of new Set([...Object.keys(tP),...Object.keys(tF)])) if(!isPass(b)&&((tP[b]||0)+(tF[b]||0))>0) bm.set(b,tP[b]||tF[b]||0);
   o.bin=new Map([...bm].sort((a,b)=>binSort(a[0],b[0])));
@@ -1423,11 +1489,17 @@ function applyLayout(pos){
   document.querySelectorAll('.fpos button').forEach(b=>b.classList.toggle('on',b.dataset.pos===pos));
   $('app').classList.toggle('fcol',$('filterCard').classList.contains('collapsed'));
   document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px');
-  if(S.rows.length){ hideTip(); render(); }   // 版面寬度變了 → 圖重畫
+  if(S.rows.length){ hideTip(); render(true); }   // 版面寬度變了 → 圖重畫
 }
 document.querySelectorAll('.fpos button').forEach(b=>b.addEventListener('click',()=>applyLayout(b.dataset.pos)));
 const binShown=(b)=>!S.f.bin||S.f.bin.has(b);
 function applyFilters(){
+  const sig=[S.dataVer,JSON.stringify(Object.entries(S.f).map(([k,v])=>[k,v?[...v]:null])),$('fFrom').value,$('fTo').value,$('fLot').value].join('\u0001');
+  if(sig===S.fSig&&S.lotsF) return S.lotsF;   // 篩選沒變 → 同一個陣列（下游快取都靠它）
+  S.fSig=sig; S.fv=(S.fv||0)+1; S.gCache=new Map();
+  return applyFiltersRaw();
+}
+function applyFiltersRaw(){
   const from=$('fFrom').value?Date.parse($('fFrom').value+'T00:00:00Z'):null;
   const to=$('fTo').value?Date.parse($('fTo').value+'T00:00:00Z')+864e5:null;
   const lotQ=$('fLot').value.split(/[,，\s]+/).map(s=>s.trim().toLowerCase()).filter(Boolean);
@@ -1455,6 +1527,10 @@ function groupKeyRaw(l,g){
   return `${y}-W${String(wk).padStart(2,'0')}`;
 }
 function groupLots(lots,g){
+  if(lots===S.lotsF&&S.gCache){ const k=g+'|'+isEN(); let v=S.gCache.get(k); if(!v){ v=groupLotsRaw(lots,g); S.gCache.set(k,v); } return v; }
+  return groupLotsRaw(lots,g);
+}
+function groupLotsRaw(lots,g){
   const m=new Map();
   for(const l of (g==='wafer'?waferUnits(lots):lots)){
     const k=groupKey(l,g);
@@ -1689,11 +1765,23 @@ function seqColor(f){ if(!(f>0)) return null; const i=Math.min(SEQ.length-1,Math
 /* ========================= 畫面 ========================= */
 function refreshAll(newData){
   binTypeCache.clear(); totCache.lots=null;
-  const {lots,warn}=computeLots(); S.lots=lots; S.warnCalc=warn;
-  ruleCache.clear(); lots.forEach(l=>{ l.sbl=evalSBL(l); if(l.wafers) l.wafers.forEach(w=>w.sbl=l.sbl); }); buildEnt();   // SBL 以 lot 判定，wafer 沿用
+  const {lots,warn}=computeLots(); ruleCache.clear(); lots.forEach(sblOf);
+  finishRefresh(newData,lots,warn);
+}
+const sblOf=(l)=>{ l.sbl=evalSBL(l); if(l.wafers) l.wafers.forEach(w=>w.sbl=l.sbl); };   // SBL 以 lot 判定，wafer 沿用
+async function refreshAllAsync(newData){   // 讀檔用：分段計算並顯示進度
+  binTypeCache.clear(); totCache.lots=null; ruleCache.clear();
+  const res={lots:[],warn:[]}, big=S.rows.length>200000;
+  for(const f of lotsGen(res)) if(big) await busy(L(`計算 lot… ${Math.round(f*100)}%`,`Calculating lots… ${Math.round(f*100)}%`));
+  const lots=res.lots; for(let i=0;i<lots.length;i++){ sblOf(lots[i]); if(big&&i%100000===99999) await busy(L(`SBL 判定… ${Math.round(i/lots.length*100)}%`,`SBL check… ${Math.round(i/lots.length*100)}%`)); }
+  if(big) await busy(L('繪圖中…','Drawing…'));
+  finishRefresh(newData,lots,res.warn);
+}
+function finishRefresh(newData,lots,warn){
+  S.lots=lots; S.warnCalc=warn; S.dataVer=(S.dataVer||0)+1; S.rv=(S.rv||0)+1; buildEnt();
   S.hasWafer=lots.some(l=>l.wafers); document.querySelectorAll('.wonly').forEach(e=>e.hidden=!S.hasWafer);
   if(!S.hasWafer){ for(const c of ['y','b']) if(S.cv[c].u==='wafer') S.cv[c].u='lot'; if($('fGroup').value==='wafer') $('fGroup').value='lot'; }
-  const bins=new Set(); S.rows.forEach(r=>Object.keys(r.bins).forEach(b=>bins.add(b))); S.allBins=[...bins].sort(binSort);
+  let bins=S.hdrBins; if(!bins||!bins.size){ bins=new Set(); S.rows.forEach(r=>{ for(const b in r.bins) bins.add(b); }); } S.allBins=[...bins].sort(binSort);
   if(newData){
     initBinSlots(); S.alertRules.forEach(r=>r.on&&alTickBin(r));   // 有 bin 警示規則 → 自動顯示該 bin
     if(lots.length>1000&&$('fGroup').value==='lot'){ $('fGroup').value='day'; S.autoGroupMsg=T(`資料有 ${lots.length.toLocaleString()} 個 lot，Trend 已自動改為「每日」（可再切回每 Lot）`,`The data has ${lots.length.toLocaleString()} lots, so the trends switched to daily (you can switch back to per lot)`); } else S.autoGroupMsg='';
@@ -1702,7 +1790,7 @@ function refreshAll(newData){
   buildFilterOptions(); renderAlertRules();
   $('dropCard').classList.add('hidden'); $('app').classList.remove('hidden');
   srcInfo();
-  render();
+  render(true);
 }
 function srcInfo(){ if(S.rows.length) $('srcInfo').textContent=L(`${S.srcLabel}：${S.files.length} 檔 · ${S.rows.length} 筆 · ${S.lots.length} lots`,`${S.srcLabel}: ${S.files.length} files · ${S.rows.length} rows · ${S.lots.length} lots`); }
 function initBinSlots(){
@@ -1717,15 +1805,29 @@ function totals(lots){   // 同一批 lots 的 P / Final bin 加總只算一次
   if(totCache.lots!==lots){ const P={},F={}; for(const l of lots){ addBins(P,l.pBins); addBins(F,l.fBins); } Object.assign(totCache,{lots,P,F}); }
   return totCache;
 }
-function render(){
+/* 只在輸入改變時重畫的區塊：key = 區塊的依賴；render(true) = 全部重畫（換資料、語言、主題、寬度、放大）。
+   超過 LAZY_LOTS 個 lot 時，畫面外的區塊等捲到附近才畫 */
+const LAZY_LOTS=20000;
+const lazyQ=new Map(); const lazyIO=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const fn=lazyQ.get(e.target); if(fn){ lazyQ.delete(e.target); lazyIO.unobserve(e.target); fn(); } }),{rootMargin:'800px 0px'});
+function panel(name,host,deps,fn){
+  const k=[S.rv,S.fv,isEN()].concat(deps).join('\u0001'); if(S.pk[name]===k) return; S.pk[name]=k;
+  const card=host.closest('.card')||host;
+  if(S.lots.length>LAZY_LOTS){ const r=card.getBoundingClientRect(); if(card.offsetParent&&(r.bottom<-800||r.top>innerHeight+800)){ lazyQ.set(card,fn); lazyIO.observe(card); return; } }
+  lazyQ.delete(card); fn();
+}
+function render(force){
+  if(force){ S.rv=(S.rv||0)+1; lazyQ.clear(); }
+  S.pk=S.pk||{};
   const lots=applyFilters(); S.lotsF=lots;
   const g=$('fGroup').value, basis=$('fBasis').value, uy=S.cv.y.u, ub=S.cv.b.u;
   const groups=groupLots(lots,g), gy=uy===g?groups:groupLots(lots,uy), gb=ub===g?groups:ub===uy?gy:groupLots(lots,ub);
   S.al={y:computeAlerts('y',gy),b:computeAlerts('b',gb)};
-  renderKPI(lots); renderWarn(lots); renderSBL(lots); renderAlerts();
+  panel('kpi',$('kpis'),[S.al.y.hits.length,S.al.b.hits.length,S.al.y.hits.concat(S.al.b.hits).filter(x=>x.last).length,S.alertRules.some(r=>r.on)],()=>renderKPI(lots));
+  renderWarn(lots); panel('sbl',$('sblCard'),[S.sbl.length,$('sblOnlyHold').checked,S.sblOpen.size],()=>renderSBL(lots)); renderAlerts();
   syncCtools();
-  renderYield(gy,uy); renderBinPick(lots,basis); renderBinTrend(gb,ub,basis); renderPareto(lots,basis); renderHeat(groups,basis);
-  renderWafer(lots); renderPerf(lots); renderMatrix(lots); renderLotTable(lots); renderCfg();
+  renderYield(gy,uy); renderBinPick(lots,basis); renderBinTrend(gb,ub,basis); panel('pareto',$('cPareto'),[basis],()=>renderPareto(lots,basis)); panel('heat',$('heat'),[basis,g],()=>renderHeat(groups,basis));
+  panel('wafer',$('waferCard'),[basis,S.hasWafer],()=>renderWafer(lots)); panel('perf',$('cPerf'),[S.perfDim,JSON.stringify(S.sort.perf)],()=>renderPerf(lots)); panel('matrix',$('matrix'),[],()=>renderMatrix(lots));
+  panel('lots',$('lotTable'),[JSON.stringify(S.sort.lot),$('lotByWafer').checked],()=>renderLotTable(lots)); panel('cfg',$('cfgTable'),[S.binCfg.size],()=>renderCfg());
 }
 function renderKPI(lots){
   const pIn=lots.reduce((a,l)=>a+l.pIn,0), pG=lots.reduce((a,l)=>a+l.pGood,0), fG=lots.reduce((a,l)=>a+l.fGood,0);
@@ -1744,6 +1846,16 @@ function renderKPI(lots){
     k.push([L('趨勢警示','Trend alerts'),h.length?`<span style="color:var(--serious-text)">◆ ${h.length}</span>`:'<span class="st-good">✓ 0</span>',S.alertRules.some(r=>r.on)?(last?L(`最新期間 ${last} 筆`,`${last} in the latest period`):L('最新期間無警示','none in the latest period')):L('尚未設定規則','no rules set')]); }
   $('kpis').innerHTML=k.map(([a,b,c])=>`<div class="kpi"><div class="k">${a}</div><div class="v">${b}</div><div class="d">${esc(c)}</div></div>`).join('');
 }
+/* Hold 清單的違規項目：只顯示前 VMAX 項（HOLD 優先、待重測在後），其餘按「+N 項」展開 */
+const VMAX=3;
+function violCell(l){
+  const v=l.sbl.viol.slice().sort((a,b)=>a.pend-b.pend), open=S.sblOpen.has(l.key);
+  const tag=(x)=>`<span class="tag" style="color:var(--critical)">${esc(x.text)}${x.pend?L('（待重測）',' (wait retest)'):''}</span>`;
+  if(v.length<=VMAX) return v.map(tag).join(' ');
+  return (open?v:v.slice(0,VMAX)).map(tag).join(' ')+` <button class="vmore" type="button" aria-expanded="${open}" title="${open?L('只顯示前 '+VMAX+' 項','Show only the first '+VMAX):L('顯示全部 '+v.length+' 項','Show all '+v.length)}">${open?L('收合 ▴','less ▴'):L(`+${v.length-VMAX} 項 ▾`,`+${v.length-VMAX} more ▾`)}</button>`;
+}
+$('sblTable').addEventListener('click',e=>{ const b=e.target.closest('.vmore'); if(!b) return; const td=b.closest('td'), k=td.dataset.k, l=S.lotsF.find(x=>x.key===k); if(!l) return;
+  S.sblOpen.has(k)?S.sblOpen.delete(k):S.sblOpen.add(k); td.classList.toggle('vopen',S.sblOpen.has(k)); td.innerHTML=violCell(l); td.querySelector('.vmore').focus(); });
 function renderSBL(lots){
   $('sblSrc').textContent=S.sbl.length?L(`${trSrc(S.sblSrc)}（${S.sbl.length} 條）`,`${trSrc(S.sblSrc)} (${S.sbl.length} rules)`):L('尚未載入 — 請匯入 SBL limit CSV（也可與 test summary 一起拖曳進來）','not loaded — import an SBL limit CSV (or drop it together with the test summary)');
   $('sblBody').classList.toggle('hidden',!S.sbl.length);
@@ -1764,7 +1876,7 @@ function renderSBL(lots){
   const list=lots.filter(l=>!only||l.sbl.hold).slice().sort((a,b)=>(b.sbl.status==='HOLD')-(a.sbl.status==='HOLD')||(b.t??0)-(a.t??0));
   $('sblTable').innerHTML=!list.length?`<div class="empty">✓ ${L('沒有 Hold lot','No hold lots')}</div>`:
     `<table><thead><tr><th class="l">${L('判定','Status')}</th><th class="l">Date</th><th class="l">Product</th><th class="l">Test Center</th><th class="l">Stage</th><th class="l">Lot</th><th class="l">${S.nm.tester}</th><th class="l">${S.nm.lb}</th><th>P Input</th><th>First Yield</th><th>Final Yield</th><th class="l">${L('違規項目','Violations')}</th></tr></thead><tbody>`+
-    list.slice(0,MAXROWS).map(l=>`<tr><td class="l">${sblBadge(l.sbl.status)}</td><td class="l">${l.t!=null?ymd(l.t):''}</td><td class="l">${esc(l.product)}</td><td class="l">${esc(l.sites.join('/'))}</td><td class="l">${esc(l.stage)}</td><td class="l">${esc(l.lot)}</td><td class="l">${esc(l.testers.join('/'))}</td><td class="l">${esc(l.lbs.join('/'))}</td><td>${num(l.pIn)}</td><td>${pct(l.fy)}</td><td>${pct(l.fny)}</td><td class="l">${l.sbl.viol.map(v=>`<span class="tag" style="color:var(--critical)">${esc(v.text)}${v.pend?L('（待重測）',' (wait retest)'):''}</span>`).join(' ')}</td></tr>`).join('')+'</tbody></table>'+capNote(list.length,MAXROWS);
+    list.slice(0,MAXROWS).map(l=>`<tr><td class="l">${sblBadge(l.sbl.status)}</td><td class="l">${l.t!=null?ymd(l.t):''}</td><td class="l">${esc(l.product)}</td><td class="l">${esc(l.sites.join('/'))}</td><td class="l">${esc(l.stage)}</td><td class="l">${esc(l.lot)}</td><td class="l">${esc(l.testers.join('/'))}</td><td class="l">${esc(l.lbs.join('/'))}</td><td>${num(l.pIn)}</td><td>${pct(l.fy)}</td><td>${pct(l.fny)}</td><td class="l vcell${S.sblOpen.has(l.key)?' vopen':''}" data-k="${esc(l.key)}">${violCell(l)}</td></tr>`).join('')+'</tbody></table>'+capNote(list.length,MAXROWS);
 }
 function renderWarn(lots){
   const keys=new Set(lots.map(l=>l.lot));
@@ -1982,8 +2094,8 @@ function renderMatrix(lots){
     h+=`<td style="${c?`background:${c.bg};color:${c.fg}`:''}" title="${esc(t)} × ${esc(l)}\nLots ${r.nLots} · P Input ${r.pIn}\nFirst ${pct(r.fy)} · Final ${pct(r.fny)}">${pct(r.fy)}<div style="font-size:10.5px;opacity:.8">${r.nLots} lot</div></td>`; }); h+='</tr>'; });
   $('matrix').innerHTML=h+'</tbody></table>';
 }
-function lotRows(lots){
-  const src=S.hasWafer&&$('lotByWafer').checked?waferUnits(lots):lots;
+function lotRows(lots,pre){
+  const src=pre||(S.hasWafer&&$('lotByWafer').checked?waferUnits(lots):lots);
   return src.map(l=>({date:l.t!=null?ymd(l.t):'',product:l.product,site:l.sites.join('/'),stage:l.stage,lot:l.lot,tester:l.testers.join('/'),lb:l.lbs.join('/'),
     pIn:l.pIn,pGood:l.pGood,fy:l.fy,rounds:l.nRounds,wafer:l.wafer??'',oIn:l.oIn,oGood:l.oGood,fGood:l.fGood,fny:l.fny,
     nrLoss:Object.keys(l.fBins).filter(b=>b!=='NR'&&isNR(b)).reduce((a,b)=>a+l.fBins[b],0),notRt:l.fBins.NR||0,sbl:l.sbl.status,sblV:l.sbl.viol.map(v=>v.text+(v.pend?L('（待重測）',' (wait retest)'):'')).join(L('；','; ')),warn:l.warn.join(L('；','; ')),_l:l}));
@@ -1993,11 +2105,14 @@ const capNote=(n,shown)=>n>shown?`<div class="muted" style="padding:6px 8px;font
 function renderLotTable(lots){
   const byW=S.hasWafer&&$('lotByWafer').checked;
   const cols=[['sbl','SBL','l'],['date','Date','l'],['product','Product','l'],['site','Test Center','l'],['stage','Stage','l'],['lot','Lot','l'],...(byW?[['wafer','Wafer','l']]:[]),['tester',S.nm.tester,'l'],['lb',S.nm.lb,'l'],['pIn','P Input'],['pGood','P Good'],['fy','First Yield'],['rounds',L('重測次數','Retests')],['oIn',L('重測 Input','Retest Input')],['oGood',L('重測 Good','Retest Good')],['fGood','Final Good'],['fny','Final Yield'],['nrLoss',L('不可重測 fail','Non-retestable fail')],['notRt',L('未重測','Not retested')],['sblV',L('SBL 違規','SBL violations'),'l'],['warn',L('備註','Notes'),'l']];
-  const sk=S.sort.lot; const rows=lotRows(lots);
-  rows.sort((a,b)=>{ const x=a[sk.k],y=b[sk.k]; return (typeof x==='string'?COLL.compare(x,y):(x??-1)-(y??-1))*sk.d; });
+  const sk=S.sort.lot, src=byW?waferUnits(lots):lots;
+  // 先用單一欄位排序 lot，只為畫出來的 MAXROWS 列建立整列資料（大資料快很多）
+  const one=(l)=>lotRows(null,[l])[0][sk.k], cheap={date:l=>l.t,product:l=>l.product,site:l=>l.sites.join('/'),stage:l=>l.stage,lot:l=>l.lot,wafer:l=>l.wafer??'',pIn:l=>l.pIn,pGood:l=>l.pGood,fy:l=>l.fy,rounds:l=>l.nRounds,oIn:l=>l.oIn,oGood:l=>l.oGood,fGood:l=>l.fGood,fny:l=>l.fny,notRt:l=>l.fBins.NR||0,sbl:l=>l.sbl.status}[sk.k]||one;
+  const keyed=src.map(l=>[cheap(l),l]); keyed.sort((a,b)=>{ const x=a[0],y=b[0]; return (typeof x==='string'||typeof y==='string'?COLL.compare(String(x??''),String(y??'')):(x??-1)-(y??-1))*sk.d; });
+  const rows=lotRows(null,keyed.slice(0,MAXROWS).map(x=>x[1])); rows.total=keyed.length;
   let h=`<table><thead><tr>${cols.map(([k,t,c])=>`<th class="${c||''}" data-k="${k}">${t}${sk.k===k?(sk.d>0?' ▲':' ▼'):''}</th>`).join('')}</tr></thead><tbody>`;
   rows.slice(0,MAXROWS).forEach(r=>{ h+='<tr>'+cols.map(([k,,c])=>{ let v=r[k]; if(k==='sbl') return `<td class="l">${sblBadge(v)}</td>`; if(k==='fy'||k==='fny') v=pct(v); else if(typeof v==='number') v=num(v); return `<td class="${c||''}${k==='sblV'?' st-hold':''}">${esc(v)}</td>`; }).join('')+'</tr>'; });
-  $('lotTable').innerHTML=h+'</tbody></table>'+capNote(rows.length,MAXROWS);
+  $('lotTable').innerHTML=h+'</tbody></table>'+capNote(rows.total,MAXROWS);
   $('lotTable').querySelectorAll('th').forEach(th=>th.onclick=()=>{ const k=th.dataset.k; S.sort.lot=sk.k===k?{k,d:-sk.d}:{k,d:1}; renderLotTable(S.lotsF); });
 }
 function renderCfg(){
@@ -2226,7 +2341,7 @@ document.querySelectorAll('#app .card').forEach((c,i)=>{
     c.classList.toggle('collapsed'); if(c.classList.contains('collapsed')) COLLAPSED.add(key); else COLLAPSED.delete(key);
     localStorage.setItem('tsbl.collapsed',JSON.stringify([...COLLAPSED]));
     if(c.id==='filterCard') applyLayout();   // sidebar 寬度改變 → 重排 + 重畫
-    else if(!c.classList.contains('collapsed')&&S.rows.length) render();   // 展開後依實際寬度重畫圖
+    else if(!c.classList.contains('collapsed')&&S.rows.length) render(true);   // 展開後依實際寬度重畫圖
   });
 });
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); S.perfDim=b.dataset.dim; S.sort.perf={k:'name',d:1}; renderPerf(S.lotsF); });
@@ -2234,16 +2349,16 @@ $('wtSampleBtn').onclick=()=>{ const s=makeWTSampleCSV(); const mk=(n,t)=>new Fi
 $('sampleBtn').onclick=()=>{ const s=makeSampleCSV(); const mk=(n,t)=>new File([t],n,{type:'text/csv'}); S.dirHandle=null; dirUI(); clearInterval(S.autoTimer); ingest([mk('sample_test_summary.csv',s.summary),mk('sample_bin_config.csv',s.bincfg),mk('sample_sbl_limit.csv',s.sbl),mk('sample_trend_alerts.csv',s.alerts)],T('範例','Sample')); };
 $('clearBtn').onclick=()=>{ S.f={}; S.rows=[]; S.lots=[]; S.files=[]; S.warnLoad=[]; S.dirHandle=null; S.dirSig=''; clearInterval(S.autoTimer); idb('readwrite',s=>s.delete('dir')).catch(()=>{}); dirUI(); $('app').classList.add('hidden'); $('dropCard').classList.remove('hidden'); $('srcInfo').textContent=''; };
 function themeIcon(){ const d=(document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark'; $('themeBtn').textContent=d?'☀️':'🌙'; $('themeBtn').title=d?'切換為淺色 · Light mode':'切換為深色 · Dark mode'; }
-$('themeBtn').onclick=()=>{ const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); document.documentElement.dataset.theme=cur==='dark'?'light':'dark'; localStorage.setItem('tsbl.theme',document.documentElement.dataset.theme); themeIcon(); if(S.rows.length&&!document.body.classList.contains('docs-on')) render(); };
+$('themeBtn').onclick=()=>{ const cur=document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'); document.documentElement.dataset.theme=cur==='dark'?'light':'dark'; localStorage.setItem('tsbl.theme',document.documentElement.dataset.theme); themeIcon(); if(S.rows.length&&!document.body.classList.contains('docs-on')) render(true); };
 (()=>{ const t=localStorage.getItem('tsbl.theme'); if(t) document.documentElement.dataset.theme=t; themeIcon(); })();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',themeIcon);
 
 /* ========================= 放大檢視 ⛶ ========================= */
 function zoomOff(){ const z=document.querySelector('.zoomed'); if(!z) return; z.classList.remove('zoomed'); $('zoomBack').hidden=true; document.body.classList.remove('zooming');
-  const b=z.querySelector('.zbtn'); b.textContent='⛶'; b.title=L('放大檢視','Zoom in'); hideTip(); if(z.classList.contains('card')&&S.rows.length) render(); }
+  const b=z.querySelector('.zbtn'); b.textContent='⛶'; b.title=L('放大檢視','Zoom in'); hideTip(); if(z.classList.contains('card')&&S.rows.length) render(true); }
 function zoomOn(el){ zoomOff(); if(el.classList.contains('collapsed')) el.classList.remove('collapsed');
   el.classList.add('zoomed'); $('zoomBack').hidden=false; document.body.classList.add('zooming');
-  const b=el.querySelector('.zbtn'); b.textContent='✕'; b.title=L('關閉放大（Esc）','Close zoom (Esc)'); hideTip(); if(el.classList.contains('card')&&S.rows.length) render(); }
+  const b=el.querySelector('.zbtn'); b.textContent='✕'; b.title=L('關閉放大（Esc）','Close zoom (Esc)'); hideTip(); if(el.classList.contains('card')&&S.rows.length) render(true); }
 function addZoom(el,host){ const b=document.createElement('button'); b.className='zbtn'; b.type='button'; b.textContent='⛶'; b.title=L('放大檢視','Zoom in'); b.setAttribute('aria-label','zoom');
   b.addEventListener('click',e=>{ e.stopPropagation(); el.classList.contains('zoomed')?zoomOff():zoomOn(el); }); host.appendChild(b); }
 document.querySelectorAll('#app .card').forEach(c=>{ if(c.querySelector('.chart,#heat,#matrix')) addZoom(c,c.querySelector(':scope>h2')); });
@@ -2424,7 +2539,7 @@ function showDocs(on){
   $('docsBtn').classList.toggle('on',on);
   if(on&&!$('docs').dataset.ready){ renderDocs(); $('docs').dataset.ready=1; }
   scrollTo(0,0);
-  if(!on&&S.rows.length) render();
+  if(!on&&S.rows.length) render(true);
 }
 $('docsBtn').onclick=()=>showDocs(!document.body.classList.contains('docs-on'));
 $('dropDocs').onclick=e=>{ e.preventDefault(); showDocs(true); };
@@ -2439,11 +2554,11 @@ function setLang(l){ document.documentElement.dataset.lang=l; document.documentE
   document.querySelectorAll('#app .card>h2').forEach(h=>h.title=L('點一下收合 / 展開','Click to collapse / expand'));
   document.querySelectorAll('.zbtn').forEach(b=>b.title=b.closest('.zoomed')?L('關閉放大（Esc）','Close zoom (Esc)'):L('放大檢視','Zoom in'));
   if(S.dirHandle&&!$('reloadBtn').classList.contains('hidden')&&/重新讀取|Reload/.test($('reloadBtn').textContent)) $('reloadBtn').textContent=L('⟳ 重新讀取','⟳ Reload');
-  if(S.rows.length){ srcInfo(); renderFilterGroups(); renderAlertRules(); if(!document.body.classList.contains('docs-on')){ hideTip(); render(); } }
+  if(S.rows.length){ srcInfo(); renderFilterGroups(); renderAlertRules(); if(!document.body.classList.contains('docs-on')){ hideTip(); render(true); } }
 }
 $('langBtn').onclick=()=>setLang(document.documentElement.dataset.lang==='en'?'zh':'en');
 setLang(localStorage.getItem('tsbl.lang')||'zh');
-let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px'); if(S.rows.length) render(); },150); });
+let rz; addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>{ document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px'); if(S.rows.length) render(true); },150); });
 loadCfg(); loadSBL(); applyLayout(); restoreDir();
 </script>
 </body>
